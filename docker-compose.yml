@@ -1,0 +1,17 @@
+# docker-compose.yml  (no DB service)
+services:
+  app:
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/translationdb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: Pakvm@2980s
+
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "false"
+
+      APP_SEED_ENABLED: "false"
+      JWT_SECRET: zV8L/3JH3aHVQ2h3OQKMGh6J2r6Kmc0V9Vj2Ct/0H0U=
+      JWT_EXPIRATIONMS: "86400000"
+    ports:
+      - "8080:8080"

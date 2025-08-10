@@ -1,0 +1,20 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: translation
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/translationdb}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:Pakvm@2980s}
+jwt:
+  secret: ${JWT_SECRET:zV8L/3JH3aHVQ2h3OQKMGh6J2r6Kmc0V9Vj2Ct/0H0U=}
+  expirationMs: ${JWT_EXPIRATIONMS:86400000}
+  jpa:
+    properties:
+      hibernate.jdbc.batch_size: 1000
+      hibernate.order_inserts: true
+      hibernate.order_updates: true
+    hibernate:
+      ddl-auto: update
+    show-sql: true
